@@ -33,11 +33,11 @@ Flowbrief turns it into:
 
 ## Packages
 
-| Package | What it is |
-| --- | --- |
+| Package         | What it is                                     |
+| --------------- | ---------------------------------------------- |
 | `packages/core` | Parser and generators, no runtime dependencies |
-| `packages/cli` | The `flowbrief` command-line tool |
-| `apps/web` | Browser playground with live preview |
+| `packages/cli`  | The `flowbrief` command-line tool              |
+| `apps/web`      | Browser playground with live preview           |
 
 ## License
 
