@@ -4,6 +4,7 @@ export {
   type FlowNode,
   findNode,
   isDecision,
+  type NodeRef,
   PRIORITIES,
   type Priority,
   type Process,
@@ -17,3 +18,4 @@ export {
 export { isValidId } from "./id.js";
 export type { Diagnostic } from "./lexer.js";
 export { type ParseResult, parse } from "./parser.js";
+export { validate } from "./validate.js";

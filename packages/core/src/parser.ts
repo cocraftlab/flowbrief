@@ -1,6 +1,7 @@
 import {
   type Branch,
   type FlowNode,
+  type NodeRef,
   PRIORITIES,
   type Priority,
   type Process,
@@ -66,8 +67,8 @@ class TokenReader {
     return token;
   }
 
-  /** Consumes an id, such as a step id or a role name. */
-  id(what: string): string {
+  /** Consumes an id token, such as a step id or a role name. */
+  idToken(what: string): Token {
     const token = this.expect("word", what);
     if (!isValidId(token.value)) {
       throw new LineError(
@@ -75,16 +76,26 @@ class TokenReader {
         token.position,
       );
     }
-    return token.value;
+    return token;
   }
 
-  /** Consumes one or more ids separated by commas. */
-  idList(what: string): string[] {
-    const ids = [this.id(what)];
+  /** Consumes an id and returns its text. */
+  id(what: string): string {
+    return this.idToken(what).value;
+  }
+
+  /** Consumes one or more id tokens separated by commas. */
+  idTokenList(what: string): Token[] {
+    const tokens = [this.idToken(what)];
     while (this.accept("comma")) {
-      ids.push(this.id(what));
+      tokens.push(this.idToken(what));
     }
-    return ids;
+    return tokens;
+  }
+
+  /** Consumes one or more ids separated by commas and returns their text. */
+  idList(what: string): string[] {
+    return this.idTokenList(what).map((token) => token.value);
   }
 
   /** Fails if anything is left on the line. */
@@ -129,7 +140,7 @@ export function parse(source: string): ParseResult {
   let rolesSeen = false;
   const roles: string[] = [];
   const nodes: FlowNode[] = [];
-  const endIds: string[] = [];
+  const ends: NodeRef[] = [];
   const raci: RaciEntry[] = [];
   const requirements: Requirement[] = [];
   /** Branches of the decision above, while its indented lines are being read. */
@@ -213,9 +224,9 @@ export function parse(source: string): ParseResult {
         }
 
         case "end": {
-          const ids = reader.idList("step id");
+          const refs = reader.idTokenList("step id");
           reader.end();
-          endIds.push(...ids);
+          ends.push(...refs.map((token) => ({ id: token.value, position: token.position })));
           break;
         }
 
@@ -255,7 +266,7 @@ export function parse(source: string): ParseResult {
   );
 
   return {
-    process: { name: name ?? "", roles, nodes, endIds, raci, requirements },
+    process: { name: name ?? "", roles, nodes, ends, raci, requirements },
     diagnostics,
   };
 }

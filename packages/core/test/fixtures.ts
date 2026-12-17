@@ -43,7 +43,10 @@ export const onboarding: Process = {
     { kind: "step", id: "proposal", label: "Send proposal", owner: "Sales", position: at(9) },
     { kind: "step", id: "decline", label: "Send polite decline", owner: "Sales", position: at(10) },
   ],
-  endIds: ["proposal", "decline"],
+  ends: [
+    { id: "proposal", position: at(11, 5) },
+    { id: "decline", position: at(11, 15) },
+  ],
   raci: [
     {
       nodeId: "scope",

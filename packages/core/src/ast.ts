@@ -57,13 +57,20 @@ export interface Requirement {
   readonly position: SourcePosition;
 }
 
+/** A reference to a node by id, with the position where the id was written. */
+export interface NodeRef {
+  readonly id: string;
+  readonly position: SourcePosition;
+}
+
 /** A whole parsed .flow file. */
 export interface Process {
   readonly name: string;
   readonly roles: readonly string[];
   /** Nodes in the order written. Steps link to the next node unless they are end nodes. */
   readonly nodes: readonly FlowNode[];
-  readonly endIds: readonly string[];
+  /** Nodes listed on `end` lines. Nothing links after them. */
+  readonly ends: readonly NodeRef[];
   readonly raci: readonly RaciEntry[];
   readonly requirements: readonly Requirement[];
 }
