@@ -1,9 +1,28 @@
 import type { Process, SourcePosition } from "../src/index.js";
 
-/** Builds a position on a given line, column 1. */
-export const at = (line: number): SourcePosition => ({ line, column: 1 });
+/** Builds a source position. Column 1 unless given. */
+export const at = (line: number, column = 1): SourcePosition => ({ line, column });
 
-/** The client onboarding example from the README, built by hand. */
+/** The client onboarding example from the README, as .flow source text. */
+export const onboardingSource = [
+  'process "Client onboarding"',
+  "roles: Sales, Analyst, Client",
+  "",
+  'step inquiry "Receive inquiry" by Sales',
+  'step scope "Define scope" by Analyst',
+  'decide fit "Good fit?" by Analyst',
+  "  yes -> proposal",
+  "  no -> decline",
+  'step proposal "Send proposal" by Sales',
+  'step decline "Send polite decline" by Sales',
+  "end proposal, decline",
+  "",
+  "raci scope: R=Analyst A=Analyst C=Client",
+  'req REQ-1 must "Proposal states a fixed number of revisions" for proposal',
+  "",
+].join("\n");
+
+/** The same example, built by hand. Parsing `onboardingSource` must give exactly this. */
 export const onboarding: Process = {
   name: "Client onboarding",
   roles: ["Sales", "Analyst", "Client"],
@@ -16,8 +35,8 @@ export const onboarding: Process = {
       question: "Good fit?",
       owner: "Analyst",
       branches: [
-        { answer: "yes", target: "proposal", position: at(7) },
-        { answer: "no", target: "decline", position: at(8) },
+        { answer: "yes", target: "proposal", position: at(7, 3) },
+        { answer: "no", target: "decline", position: at(8, 3) },
       ],
       position: at(6),
     },
@@ -38,7 +57,7 @@ export const onboarding: Process = {
       priority: "must",
       text: "Proposal states a fixed number of revisions",
       nodeId: "proposal",
-      position: at(15),
+      position: at(14),
     },
   ],
 };

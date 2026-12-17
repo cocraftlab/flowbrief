@@ -15,3 +15,5 @@ export {
   type Step,
 } from "./ast.js";
 export { isValidId } from "./id.js";
+export type { Diagnostic } from "./lexer.js";
+export { type ParseResult, parse } from "./parser.js";
