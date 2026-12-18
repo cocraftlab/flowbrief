@@ -1,0 +1,20 @@
+{
+  "name": "@flowbrief/cli",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Command-line tool that turns .flow files into flowcharts, RACI tables and requirement checklists.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "flowbrief": "./dist/bin.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -b"
+  },
+  "dependencies": {
+    "@flowbrief/core": "0.0.0"
+  }
+}

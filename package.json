@@ -17,7 +17,8 @@
     "format": "biome format --write .",
     "typecheck": "tsc -b",
     "test": "vitest run",
-    "build": "npm run build --workspaces --if-present"
+    "build": "npm run build --workspaces --if-present",
+    "flowbrief": "node packages/cli/dist/bin.js"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.11",

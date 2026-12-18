@@ -5,7 +5,7 @@
 
 Turn plain-text process descriptions into flowcharts, RACI matrices and requirement checklists.
 
-> **Status:** early development. The core library works and is fully tested: parser, validation and all three generators. The CLI and the browser playground are in progress.
+> **Status:** early development. The core library and the command-line tool work and are fully tested. The browser playground is in progress.
 
 ## What it does
 
@@ -41,8 +41,24 @@ Flowbrief turns it into:
 | `.flow` lexer and parser, with line and column in every error     | Done    |
 | Validation: unknown roles, missing steps, duplicate ids           | Done    |
 | Generators: Mermaid flowchart, RACI table, requirements checklist | Done    |
-| `flowbrief` command-line tool                                     | Planned |
+| `flowbrief` command-line tool                                     | Done    |
 | Browser playground with live preview                              | Planned |
+
+## Command-line tool
+
+Check a file for problems, with the line and column of each one:
+
+```bash
+npm run flowbrief -- check examples/onboarding.flow
+```
+
+Write a Markdown brief with the flowchart, RACI table and requirements checklist:
+
+```bash
+npm run flowbrief -- build examples/onboarding.flow --out brief.md
+```
+
+Use `--only flowchart`, `--only raci` or `--only requirements` to write just one part. `check` and `build` exit with code 1 when the file has problems, so they also work in CI.
 
 ## Development
 
@@ -61,7 +77,7 @@ npm run build
 | Package         | What it is                                     |
 | --------------- | ---------------------------------------------- |
 | `packages/core` | Parser and generators, no runtime dependencies |
-| `packages/cli`  | The `flowbrief` command-line tool (planned)    |
+| `packages/cli`  | The `flowbrief` command-line tool              |
 | `apps/web`      | Browser playground with live preview (planned) |
 
 ## License

@@ -15,7 +15,9 @@ export {
   type SourcePosition,
   type Step,
 } from "./ast.js";
+export { type CheckResult, check } from "./check.js";
 export { type Edge, edges } from "./flow.js";
+export { toBrief } from "./generators/brief.js";
 export { escapeMarkdown } from "./generators/markdown.js";
 export { toMermaid } from "./generators/mermaid.js";
 export { toRaciTable } from "./generators/raci.js";
