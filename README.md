@@ -5,7 +5,7 @@
 
 Turn plain-text process descriptions into flowcharts, RACI matrices and requirement checklists.
 
-> **Status:** early development. The `.flow` parser works and is fully tested. Validation, output generators, the CLI and the browser playground are in progress.
+> **Status:** early development. The core library works and is fully tested: parser, validation and all three generators. The CLI and the browser playground are in progress.
 
 ## What it does
 
@@ -36,13 +36,13 @@ Flowbrief turns it into:
 
 ## Roadmap
 
-| Part                                                              | Status      |
-| ----------------------------------------------------------------- | ----------- |
-| `.flow` lexer and parser, with line and column in every error     | Done        |
-| Validation: unknown roles, missing steps, duplicate ids           | In progress |
-| Generators: Mermaid flowchart, RACI table, requirements checklist | Planned     |
-| `flowbrief` command-line tool                                     | Planned     |
-| Browser playground with live preview                              | Planned     |
+| Part                                                              | Status  |
+| ----------------------------------------------------------------- | ------- |
+| `.flow` lexer and parser, with line and column in every error     | Done    |
+| Validation: unknown roles, missing steps, duplicate ids           | Done    |
+| Generators: Mermaid flowchart, RACI table, requirements checklist | Done    |
+| `flowbrief` command-line tool                                     | Planned |
+| Browser playground with live preview                              | Planned |
 
 ## Development
 

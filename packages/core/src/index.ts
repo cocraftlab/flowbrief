@@ -16,7 +16,10 @@ export {
   type Step,
 } from "./ast.js";
 export { type Edge, edges } from "./flow.js";
+export { escapeMarkdown } from "./generators/markdown.js";
 export { toMermaid } from "./generators/mermaid.js";
+export { toRaciTable } from "./generators/raci.js";
+export { toRequirementsChecklist } from "./generators/requirements.js";
 export { isValidId } from "./id.js";
 export type { Diagnostic } from "./lexer.js";
 export { type ParseResult, parse } from "./parser.js";
